@@ -28,7 +28,9 @@ frontendPolicies:
       user_agent: 'request.headers["user-agent"]'
       # Behind Traefik, src.addr is Traefik's container IP. Traefik sets X-Forwarded-For
       # (it ignores client-supplied values: no forwardedHeaders.trustedIPs on the entrypoint).
-      client.forwarded_for: 'request.headers["x-forwarded-for"]'
+      # The hostname is orange-cloud (proxied), so that X-Forwarded-For is a Cloudflare edge IP;
+      # the client is in CF-Connecting-IP, which Cloudflare sets and clients cannot override.
+      client.forwarded_for: 'coalesce(request.headers["cf-connecting-ip"], request.headers["x-forwarded-for"])'
       mcp.client.name: 'coalesce(json(request.body).params.clientInfo.name, json(request.body).params._meta["io.modelcontextprotocol/clientInfo"].name)'
       mcp.client.version: 'coalesce(json(request.body).params.clientInfo.version, json(request.body).params._meta["io.modelcontextprotocol/clientInfo"].version)'
       # Tool-level error (HTTP 200, result.isError). Absent when the server omits isError (= ok).

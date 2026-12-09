@@ -1,6 +1,9 @@
 # cfde-mcp.cancerdatasci.org: agentgateway in front of the CFDE MCP servers, plus the reference
 # server. Apply steps: deploy/onclappc02/APPLY.md. Pattern: monode infrastructure/INDEX.md
-# (Traefik labels, grey-cloud DNS + LE via tls.certresolver=cloudflare, external `proxy` network).
+# (Traefik labels, orange-cloud DNS + the Cloudflare Origin cert, external `proxy` network).
+# Not grey-cloud + Let's Encrypt: Traefik never requests an ACME cert for a host its default
+# wildcard Origin cert already covers, so a grey-cloud host serves the Origin cert, which clients
+# reject (found 2026-12-09).
 #
 #   docker compose -f deploy/onclappc02/docker-compose.yml up -d --build
 #
@@ -27,7 +30,6 @@ services:
       - "traefik.http.routers.cfde-mcp.rule=Host(`cfde-mcp.cancerdatasci.org`)"
       - "traefik.http.routers.cfde-mcp.entrypoints=websecure"
       - "traefik.http.routers.cfde-mcp.tls=true"
-      - "traefik.http.routers.cfde-mcp.tls.certresolver=cloudflare"
       - "traefik.http.services.cfde-mcp.loadbalancer.server.port=3000"
 
   # Ground-truth server (D7). Not on `proxy`: reachable only through the gateway at /reference.
