@@ -8,7 +8,7 @@ monode at `~/Documents/git/monode`.
 | File | What it is |
 |---|---|
 | `docker-compose.yml` | agentgateway (v1.6.0) + reference server; Traefik labels for `cfde-mcp.cancerdatasci.org` |
-| `gateway.yaml` | Production routes `/reference`, `/glygen`, `/pwb`, `/perturbseqr`, `/cfde-mcp`, plus `/health` |
+| `gateway.yaml` | Production routes `/reference`, `/cfde-atlas`, `/glygen`, `/pwb`, `/perturbseqr`, `/cfde-mcp`, plus `/health` |
 | `gateway/Dockerfile` | Official v1.6.0 image + static busybox, so stdout can be appended to `/logs/gateway.log` |
 | `logrotate.d/cfde-mcp` | Daily copytruncate rotation of the gateway log, 14 days |
 | `compose.local.yml` | Overlay for local validation: no Traefik labels, no `proxy` network, loopback port |
