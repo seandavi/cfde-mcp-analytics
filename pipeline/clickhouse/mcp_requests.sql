@@ -19,7 +19,7 @@
 CREATE TABLE IF NOT EXISTS mcp_requests (
     -- Gateway log time for the request (agentgateway `time`), UTC.
     `timestamp`          DateTime64(3, 'UTC'),
-    -- Gateway route = which MCP server: reference, glygen, pwb, perturbseqr, cfde-mcp.
+    -- Gateway route = which MCP server: reference, cfde-atlas, glygen, pwb, perturbseqr, cfde-mcp.
     `server`             LowCardinality(String),
     -- JSON-RPC method: initialize, tools/list, tools/call, server/discover, notifications/...
     `method`             LowCardinality(String),

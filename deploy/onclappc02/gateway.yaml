@@ -51,6 +51,16 @@ routes:
       - name: reference
         mcp: {host: http://reference:8000/mcp}
         policies: {http: {requestTimeout: 120s}}  # default upstream timeout is 10s
+# CFDE evaluation data (seandavi/cfde-atlas-etl#96). Same host, same `proxy` network, so the
+# gateway calls the container directly instead of going back out through Cloudflare.
+- name: cfde-atlas
+  matches: [{path: {pathPrefix: /cfde-atlas}}]
+  backends:
+  - mcp:
+      targets:
+      - name: cfde-atlas
+        mcp: {host: http://cfde-atlas-mcp:8000/mcp}
+        policies: {http: {requestTimeout: 120s}}
 - name: glygen
   matches: [{path: {pathPrefix: /glygen}}]
   backends:
